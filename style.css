@@ -1,0 +1,336 @@
+/* 1. VARIABLES Y CONFIGURACIÓN BASE */
+:root {
+    --azul-ine: #1b2641; 
+    --blanco: #ffffff;
+    --sombra: rgba(0, 0, 0, 0.2);
+    --sombra-fuerte: rgba(0,0,0,0.3);
+}
+
+body { 
+    margin: 0; 
+    padding: 0; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    overflow: hidden; /* Evita scrolls innecesarios */
+}
+
+/* 2. ESTRUCTURA PRINCIPAL (MAPA Y NAVBAR) */
+.navbar {
+    background-color: var(--azul-ine);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    height: 65px;
+    position: relative;
+    z-index: 1100;
+    box-shadow: 0 2px 8px var(--sombra-fuerte);
+}
+
+#map {
+    height: calc(100vh - 65px); /* Ajustado a la altura de la navbar */
+    width: 100%;
+    z-index: 1;
+}
+
+/* 3. BUSCADOR */
+.search-container {
+    background: white;
+    border-radius: 25px;
+    padding: 5px 18px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+}
+
+#buscador {
+    border: none;
+    outline: none;
+    width: 280px;
+    font-size: 0.95rem;
+}
+
+#btn-buscar {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #555;
+    font-size: 1rem;
+}
+
+/* 4. PANEL LATERAL (TEMÁTICAS) */
+#sidebar {
+    position: absolute;
+    /* Bajamos la barra para que empiecen a verse los botones de Geoman */
+    top: 80px; 
+    left: 20px;
+    width: 260px;
+    background: white;
+    z-index: 500; /* Mantenerlo bajo para que no tape los controles */
+    box-shadow: 0 4px 15px var(--sombra);
+    border-radius: 10px;
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+.sidebar-header {
+    background: var(--azul-ine);
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.layer-control { padding: 15px; }
+
+.layer-control h3 { 
+    font-size: 0.9rem; 
+    color: #444; 
+    margin-top: 0; 
+    border-bottom: 1px solid #eee; 
+    padding-bottom: 5px; 
+}
+
+.layer-control label { 
+    display: flex; 
+    align-items: center; 
+    margin-bottom: 12px; 
+    cursor: pointer; 
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.layer-control input { margin-right: 10px; }
+
+/* 5. ELEMENTOS CARTOGRÁFICOS (LEYENDA, NORTE, ETIQUETAS) */
+.legend {
+    background-color: white !important;
+    padding: 10px;
+    line-height: 22px;
+    color: #333;
+    border-radius: 5px;
+    box-shadow: 0 0 10px var(--sombra);
+    border: 1px solid #ddd;
+    font-size: 12px;
+    max-width: 180px;
+}
+
+.norte-flecha {
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 2px 5px var(--sombra);
+}
+
+.etiqueta-urb {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--azul-ine) !important;
+    font-weight: bold !important;
+    font-size: 10px !important;
+    text-shadow: 1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff;
+    pointer-events: none;
+}
+
+/* 6. AJUSTES DE INTERFAZ LEAFLET */
+/* Evita que el buscador o el panel tapen los botones de la derecha (Zoom/Geoman) */
+.leaflet-top.leaflet-right {
+    margin-top: 75px !important;
+}
+
+/* Estilo para los iconos de la leyenda */
+.legend i {
+    width: 15px;
+    height: 15px;
+    float: left;
+    margin-right: 8px;
+    opacity: 0.8;
+}
+.leaflet-control {
+    z-index: 1000 !important;
+}
+/* 7. FORZAR POSICIONAMIENTO A LA DERECHA */
+.leaflet-right {
+    right: 10px !important;
+    left: auto !important; /* Anula cualquier empuje desde la izquierda */
+}
+
+/* Ajuste específico para que Geoman no herede posiciones del sidebar */
+.leaflet-right .leaflet-pm-toolbar {
+    position: relative !important;
+    margin-right: 10px !important;
+    z-index: 1001 !important;
+}
+
+/* Asegurar que el contenedor superior derecho tenga espacio suficiente */
+.leaflet-top.leaflet-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px; /* Separa el Zoom de las herramientas de medición */
+    margin-top: 85px !important; /* Baja los botones para que no los tape la navbar */
+}
+/* --- DISEÑO DEL MODAL --- */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(27, 38, 65, 0.85); /* Azul oscuro transparente */
+    backdrop-filter: blur(4px);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 9999;
+}
+.modal-content {
+    background: white; padding: 30px; border-radius: 15px;
+    max-width: 500px; text-align: center; border-top: 8px solid var(--azul-ine);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* --- DISEÑO DEL ACORDEÓN --- */
+#sidebar { overflow: hidden; } /* Evita que el contenido se salga al cerrar */
+
+.accordion {
+    background-color: #f1f1f1; color: var(--azul-ine);
+    cursor: pointer; padding: 15px; width: 100%; text-align: left;
+    border: none; outline: none; font-weight: bold;
+    border-bottom: 1px solid #ddd; transition: 0.3s;
+    display: flex; justify-content: space-between;
+}
+.accordion::after { content: '\002B'; } /* Signo + */
+.active::after { content: "\2212"; } /* Signo - */
+
+.panel {
+    padding: 0 15px; background-color: white;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    display: flex; flex-direction: column;
+}
+/* --- DISEÑO PROFESIONAL PARA EL PANEL LATERAL --- */
+
+/* Botones del Acordeón */
+.accordion {
+    background-color: #1b2641; /* Azul institucional */
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    width: 100%;
+    text-align: left;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-weight: bold;
+    border-bottom: 1px solid #2c3e50;
+    transition: 0.4s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Efecto al pasar el mouse o cuando está activo */
+.active, .accordion:hover {
+    background-color: #2c3e50;
+}
+
+/* Icono de flecha o símbolo para el acordeón */
+.accordion:after {
+    content: '\002B'; /* Signo + */
+    color: white;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.active:after {
+    content: "\2212"; /* Signo - */
+}
+
+/* El panel que guarda los checkboxes (oculto por defecto) */
+.panel {
+    padding: 10px 18px;
+    background-color: white;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel label {
+    padding: 5px 0;
+    font-size: 13px;
+    color: #333;
+    cursor: pointer;
+}
+/* --- ESTILO PARA EL ACORDEÓN --- */
+.accordion {
+    background-color: #1b2641; /* Azul oscuro institucional */
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    width: 100%;
+    text-align: left;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-weight: bold;
+    border-bottom: 1px solid #2c3e50;
+    transition: 0.4s;
+    display: flex;
+    justify-content: space-between;
+}
+
+.active, .accordion:hover {
+    background-color: #2c3e50; /* Cambio de tono al pasar el mouse */
+}
+
+/* Esto es lo que permite que el panel se "deslice" */
+.panel {
+    padding: 0 18px;
+    background-color: white;
+    max-height: 0; /* Empieza cerrado */
+    overflow: hidden; /* Esconde los checkboxes */
+    transition: max-height 0.3s ease-out; /* Efecto de suavidad */
+    display: flex;
+    flex-direction: column;
+}
+/* Cuando el acordeón está activo, el panel crece */
+.accordion.active + .panel {
+    max-height: 500px; /* Un valor lo suficientemente grande para mostrar todo */
+    padding: 10px 18px;
+}
+/* Busca o agrega esto en tu style.css */
+/* Estilo final para el mensaje de aviso */
+.modal-content p {
+    text-align: justify; /* Alineación perfecta a ambos lados */
+    line-height: 1.6;    /* Espaciado cómodo para lectura */
+    font-size: 15px;     /* Tamaño legible */
+    color: #333;
+    margin: 20px 0;
+}
+/* Etiquetas de Urbanizaciones */
+.etiqueta-urb {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #333;
+    font-weight: bold;
+    font-size: 10px;
+    text-shadow: 1px 1px 2px white, -1px -1px 2px white; /* Halo blanco para leer mejor */
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+/* Ocultar la flechita negra del tooltip */
+.leaflet-tooltip-pane .leaflet-tooltip:before {
+    display: none;
+}
+
+/* Justificar texto del Aviso (Paso pendiente) */
+.modal-content p {
+    text-align: justify;
+    line-height: 1.6;
+    padding: 10px;
+}

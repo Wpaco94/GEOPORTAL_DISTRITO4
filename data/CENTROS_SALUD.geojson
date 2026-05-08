@@ -1,0 +1,15 @@
+{
+"type": "FeatureCollection",
+"name": "CENTROS_SALUD",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "gid": 32, "id": 40, "red_salud": "LOTES Y SERVICIOS", "DISTRITO": "4", "NOMBRE": "C. S. LOTES Y SERVS.", "URBANIZACI": "Urb. Lotes y Servicios Av. Juan Lechin N. 100" }, "geometry": { "type": "Point", "coordinates": [ -68.214355645275475, -16.49621687834134 ] } },
+{ "type": "Feature", "properties": { "gid": 37, "id": 42, "red_salud": "LOTES Y SERVICIOS", "DISTRITO": "4", "NOMBRE": "C. S. VILLA BRASIL", "URBANIZACI": "Urb. Extranca Rio Seco Cancha Brasil C. A, N. 54" }, "geometry": { "type": "Point", "coordinates": [ -68.208715810387986, -16.493765285357146 ] } },
+{ "type": "Feature", "properties": { "gid": 29, "id": 37, "red_salud": "LOTES Y SERVICIOS", "DISTRITO": "4", "NOMBRE": "C. S. MERCEDARIO", "URBANIZACI": "Urb. Mercedario 3 C. Ovidio Urioste entre C. Ulis*" }, "geometry": { "type": "Point", "coordinates": [ -68.235996244005008, -16.524379380125261 ] } },
+{ "type": "Feature", "properties": { "gid": 30, "id": 38, "red_salud": "LOTES Y SERVICIOS", "DISTRITO": "4", "NOMBRE": "C. S. SAN JOSE DE Y.", "URBANIZACI": "Urb. San Jose de Yunguyo C. San Martin N. 1084" }, "geometry": { "type": "Point", "coordinates": [ -68.219742627001125, -16.499547648905253 ] } },
+{ "type": "Feature", "properties": { "gid": 36, "id": 41, "red_salud": "LOTES Y SERVICIOS", "DISTRITO": "4", "NOMBRE": "C. S. VILLA TUNARI", "URBANIZACI": "Urb. Villa Tunari Entre C. Misque y Av. Juan Pabl*" }, "geometry": { "type": "Point", "coordinates": [ -68.193627443170243, -16.495986390932085 ] } },
+{ "type": "Feature", "properties": { "gid": 31, "id": 39, "red_salud": "LOTES Y SERVICIOS", "DISTRITO": "4", "NOMBRE": "C. S. 16 DE FEBRERO", "URBANIZACI": "Urb. 16 de febrero Entre C. F y Av. 5" }, "geometry": { "type": "Point", "coordinates": [ -68.229012471078661, -16.501077875694616 ] } },
+{ "type": "Feature", "properties": { "gid": 0, "id": 0, "red_salud": "LOTES Y SERVICIOS", "DISTRITO": "4", "NOMBRE": "C. S. VILLA YUNGUYO", "URBANIZACI": "Urb. Villa Yunguyo Rio Seco" }, "geometry": { "type": "Point", "coordinates": [ -68.21914787727718, -16.49226339230054 ] } },
+{ "type": "Feature", "properties": { "gid": 0, "id": 0, "red_salud": "LOTES Y SERVICIOS", "DISTRITO": "4", "NOMBRE": "C. S. VILLA TUNARI", "URBANIZACI": "Urb. Villa Tunari 3ra Seccion" }, "geometry": { "type": "Point", "coordinates": [ -68.2011998432246, -16.500557783147951 ] } }
+]
+}

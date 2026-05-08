@@ -1,0 +1,11 @@
+{
+"type": "FeatureCollection",
+"name": "ENTIDADES_V2",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": 0, "DISTRITO": "4", "NOM_ENTIDA": "S.I.J.P.L.U", "DEPENDENCI": "GOBIERNO" }, "geometry": { "type": "Point", "coordinates": [ -68.217602243015449, -16.500700593756605 ] } },
+{ "type": "Feature", "properties": { "id": 1, "DISTRITO": "4", "NOM_ENTIDA": "SUB ALCALDIA DISTRITO MUNICIPAL Nº 4", "DEPENDENCI": "G.A.M.E.A." }, "geometry": { "type": "Point", "coordinates": [ -68.218080891809109, -16.500508491073074 ] } },
+{ "type": "Feature", "properties": { "id": 2, "DISTRITO": "4", "NOM_ENTIDA": "DEFENSORIA", "DEPENDENCI": "G.A.M.E.A" }, "geometry": { "type": "Point", "coordinates": [ -68.218926693035414, -16.500640914626313 ] } },
+{ "type": "Feature", "properties": { "id": 3, "DISTRITO": "4", "NOM_ENTIDA": "ALCALDÍA CENTRAL JACHA UTA", "DEPENDENCI": "G.A.M.E.A" }, "geometry": { "type": "Point", "coordinates": [ -68.221274050799295, -16.516158975942997 ] } }
+]
+}

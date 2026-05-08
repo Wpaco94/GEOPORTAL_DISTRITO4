@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Geoportal Distrito 4 - El Alto</title>
+
+    <!-- 1. Leaflet CSS -->
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- 2. Geoman CSS -->
+
+<link rel="stylesheet" href="https://unpkg.com/@geoman-io/leaflet-geoman-free@latest/dist/leaflet-geoman.css">
+
+<!-- 3. Tu Estilo -->
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+<div id="modal-aviso" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>AVISO</h2>
+            <span class="close-btn" onclick="cerrarModal()">&times;</span>
+        </div>
+        <hr>
+        <p>
+            Los mapas generados en el Geoportal: Distrito Municipal Nº 4, son de uso estrictamente informativo, gratuito y tienen carácter referencial, 
+            destinado a la representación espacial de division politico administrativa del Distrito. 
+            Geocentbol no tiene competencia en la definición de límites de Urbanizaciones.
+        </p>
+        <button class="btn-cerrar" onclick="cerrarModal()">❌ Cerrar</button>
+    </div>
+</div>
+ <div id="sidebar">
+    <div class="sidebar-header">
+        <h2>TEMÁTICAS</h2>
+    </div>
+    
+    <button class="accordion">Ordenamiento Territorial</button>
+    <div class="panel">
+        <label><input type="checkbox" id="check-urbanizaciones"> Urbanizaciones</label>
+        <label><input type="checkbox" id="check-gobierno"> Entidades Gubernamentales</label>
+    </div>
+
+    <button class="accordion">Equipamiento Social</button>
+    <div class="panel">
+        <label><input type="checkbox" id="check-salud"> Centros de Salud</label>
+        <label><input type="checkbox" id="check-educacion"> Unidades Educativas</label>
+    </div>
+</div>
+
+<header class="navbar">
+
+    <div class="header-left">
+
+        <h1 class="titulo-portal">GEOPORTAL - DISTRITO 4</h1>
+
+    </div>
+
+    <div class="header-right">
+
+        <div class="search-container">
+
+            <input type="text" id="buscador" placeholder="Buscar urbanización...">
+
+            <button id="btn-buscar">🔍</button>
+
+        </div>
+
+    </div>
+
+</header>
+
+    <div id="map"></div>
+
+
+
+   <!-- 1. Primero cargamos la base (Leaflet) -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+   
+
+    <!-- 2. Luego el complemento de medición (Geoman) -->
+
+    <script src="https://unpkg.com/@geoman-io/leaflet-geoman-free@latest/dist/leaflet-geoman.min.js"></script>
+
+    <!-- 3. AL FINAL tu lógica personalizada -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
